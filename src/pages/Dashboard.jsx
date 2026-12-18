@@ -6,10 +6,10 @@ import Timer from "../Components/Timer";
 
 function Dashboard({tasks,taskCounter,deleteTask,check,setTasks}) {
 
-    const [title, setTitle] = useState("");
-    const [description, setDescription] = useState("");
+  const [title, setTitle] = useState("");
+  const [description, setDescription] = useState("");
 
-     function addTask() {
+  function addTask() {
     if (title.trim() === "") return;
 
     const newTask = {
@@ -24,10 +24,15 @@ function Dashboard({tasks,taskCounter,deleteTask,check,setTasks}) {
     setDescription("");
   }
 
+  const totalTasks = tasks.length;
+  const doneTasks = taskCounter();
+  const remainingTasks = totalTasks - doneTasks;
+  const percentage =
+    totalTasks === 0 ? 0 : Math.round((doneTasks / totalTasks) * 100);
 
   return (
-    <div>
-        <main id="dashboard" className="min-w-0 flex-1 p-5 md:p-8">
+    <div className="min-w-0 flex-1">
+      <main id="dashboard" className="p-5 md:p-8">
         <h2 className="text-3xl font-bold">Focus. Let’s lock in.</h2>
 
         <p className="mt-2 text-neutral-400">
@@ -43,7 +48,7 @@ function Dashboard({tasks,taskCounter,deleteTask,check,setTasks}) {
               <h3 className="text-xl font-bold">Today's Tasks</h3>
 
               <span className="text-red-400">
-                {taskCounter()} / {tasks.length}
+                {doneTasks} / {totalTasks}
               </span>
             </div>
 
@@ -107,24 +112,42 @@ function Dashboard({tasks,taskCounter,deleteTask,check,setTasks}) {
 
           <section className="rounded-2xl border border-neutral-800 bg-neutral-900 p-5 xl:col-span-2">
             <h3 className="text-xl font-bold">Your progress</h3>
-
-            <p className="mt-2 text-sm text-neutral-400">
-              Your weekly activity report will appear here.
+  
+            <p className="mt-1 text-sm text-neutral-400">
+            today stats
             </p>
 
-            <div className="mt-5 grid grid-cols-7 gap-2">
-              {Array.from({ length: 28 }, (_, i) => (
+            <div className="mt-5">
+              <div className="mb-2 flex justify-between text-sm">
+                <span className="text-neutral-400">Daily Completion</span>
+                <span className="font-bold text-red-400">{percentage}%</span>
+              </div>
+
+              <div className="h-3 w-full overflow-hidden rounded-full bg-neutral-800">
                 <div
-                  key={i}
-                  className={`h-8 rounded-md ${
-                    i % 5 === 0
-                      ? "bg-red-400"
-                      : i % 3 === 0
-                        ? "bg-red-400/40"
-                        : "bg-neutral-800"
-                  }`}
+                  className="h-full bg-red-400 transition-all duration-300"
+                  style={{ width: `${percentage}%` }}
                 />
-              ))}
+              </div>
+            </div>
+
+            <div className="mt-5 grid grid-cols-3 gap-4 text-center">
+              <div className="rounded-xl border border-neutral-800 bg-neutral-950 p-4">
+                <p className="text-2xl font-bold text-white">{totalTasks}</p>
+                <p className="mt-1 text-xs text-neutral-400">Total Tasks</p>
+              </div>
+
+              <div className="rounded-xl border border-neutral-800 bg-neutral-950 p-4">
+                <p className="text-2xl font-bold text-red-400">{doneTasks}</p>
+                <p className="mt-1 text-xs text-neutral-400">Completed</p>
+              </div>
+
+              <div className="rounded-xl border border-neutral-800 bg-neutral-950 p-4">
+                <p className="text-2xl font-bold text-neutral-300">
+                  {remainingTasks}
+                </p>
+                <p className="mt-1 text-xs text-neutral-400">Remaining</p>
+              </div>
             </div>
           </section>
         </div>
