@@ -3,6 +3,7 @@ import Sidebar from "./Components/Sidebar";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Dashboard from "./pages/Dashboard";
 import MyTasks from "./pages/MyTasks";
+import TimerPage from "./pages/Timerpage";
 
 function App() {
   const [tasks, setTasks] = useState([
@@ -65,6 +66,13 @@ function App() {
             path="/tasks"
             element={
               <MyTasks tasks={tasks} check={check} deleteTask={deleteTask} />
+            }
+          />
+
+          <Route
+            path="/timer"
+            element={
+              <TimerPage/>
             }
           />
           
