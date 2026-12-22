@@ -3,7 +3,6 @@ import {
   House,
   CheckSquare,
   Timer as TimerIcon,
-  ChartNoAxesColumn,
   Settings,
 } from "lucide-react";
 
@@ -21,7 +20,6 @@ function Sidebar() {
         Vega<span className="text-red-400">m</span>
       </h1>
 
-      <p className="mt-1 text-xs text-neutral-500">YOUR PRODUCTIVITY SPACE</p>
 
       <nav className="mt-10 space-y-2">
         <NavLink to="/" end className={linkStyle}>
@@ -37,11 +35,6 @@ function Sidebar() {
         <NavLink to="/timer" className={linkStyle}>
           <TimerIcon size={19} />
           Focus Timer
-        </NavLink>
-
-        <NavLink to="/statistics" className={linkStyle}>
-          <ChartNoAxesColumn size={19} />
-          Statistics
         </NavLink>
 
         <NavLink to="/settings" className={linkStyle}>

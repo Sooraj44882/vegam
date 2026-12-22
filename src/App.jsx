@@ -4,6 +4,7 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Dashboard from "./pages/Dashboard";
 import MyTasks from "./pages/MyTasks";
 import TimerPage from "./pages/Timerpage";
+import Settings from "./pages/Settings";
 
 function App() {
   const [tasks, setTasks] = useState([
@@ -43,6 +44,8 @@ function App() {
     setTasks(tasks.filter((task) => task.id !== id));
   }
 
+  const [userName, setUserName]=useState("");
+
   return (
     <BrowserRouter>
       <div className="min-h-screen bg-neutral-950 text-white md:flex">
@@ -53,6 +56,7 @@ function App() {
             path="/"
             element={
               <Dashboard
+                userName={userName}
                 taskCounter={taskCounter}
                 tasks={tasks}
                 check={check}
@@ -74,6 +78,11 @@ function App() {
             element={
               <TimerPage/>
             }
+          />
+
+          <Route
+            path="/settings"
+            element={<Settings userName={userName} setUserName={setUserName} />}
           />
           
         </Routes>

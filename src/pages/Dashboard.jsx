@@ -3,8 +3,7 @@ import Task from "../Components/Task";
 import Timer from "../Components/Timer";
 
 
-
-function Dashboard({tasks,taskCounter,deleteTask,check,setTasks}) {
+function Dashboard({userName,tasks,taskCounter,deleteTask,check,setTasks}) {
 
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
@@ -33,11 +32,10 @@ function Dashboard({tasks,taskCounter,deleteTask,check,setTasks}) {
   return (
     <div className="min-w-0 flex-1">
       <main id="dashboard" className="p-5 md:p-8">
-        <h2 className="text-3xl font-bold">Focus. Let’s lock in.</h2>
+       <h2 className="text-3xl font-bold">
+        {userName ? `Focus, ${userName}. Let’s lock in.` : "Focus. Let’s lock in."}
+      </h2>
 
-        <p className="mt-2 text-neutral-400">
-          Track your work and build good habits.
-        </p>
 
         <div className="mt-8 grid grid-cols-1 gap-5 xl:grid-cols-2">
           <section
