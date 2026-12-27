@@ -3,22 +3,15 @@ import Task from "../Components/Task";
 import Timer from "../Components/Timer";
 
 
-function Dashboard({userName,tasks,taskCounter,deleteTask,check,setTasks}) {
+function Dashboard({userName,tasks,taskCounter,deleteTask,check,addTask}) {
 
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
 
-  function addTask() {
+  function handleAddTask() {
     if (title.trim() === "") return;
 
-    const newTask = {
-      id: Date.now(),
-      title: title.trim(),
-      description: description.trim(),
-      completed: false,
-    };
-
-    setTasks([...tasks, newTask]);
+    addTask(title.trim(), description.trim());
     setTitle("");
     setDescription("");
   }
@@ -54,7 +47,7 @@ function Dashboard({userName,tasks,taskCounter,deleteTask,check,setTasks}) {
               className="mt-5 space-y-3"
               onSubmit={(e) => {
                 e.preventDefault();
-                addTask();
+                handleAddTask();
               }}
             >
               <input

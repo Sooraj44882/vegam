@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Sidebar from "./Components/Sidebar";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import Dashboard from "./pages/Dashboard";
@@ -7,28 +7,29 @@ import TimerPage from "./pages/Timerpage";
 import Settings from "./pages/Settings";
 
 function App() {
-  const [tasks, setTasks] = useState([
-    {
-      id: 1,
-      title: "Learn Node.js",
-      description: "Build a backend server",
-      completed: false,
-    },
-    {
-      id: 2,
-      title: "Learn SQL",
-      description: "Study CRUD operations",
-      completed: false,
-    },
-    {
-      id: 3,
-      title: "Practice chess",
-      description: "Practice and learn more",
-      completed: false,
-    },
-  ]);
+  const API_URL = "http://localhost:5000/api/tasks";
+  const [tasks, setTasks] = useState([]);
 
-  function check(id) {
+  useEffect(() => {
+    fetch(API_URL)
+      .then((res) => res.json())
+      .then((data) => {
+        setTasks(data.map((t) => ({ ...t, completed: Boolean(t.completed) })));
+      });
+  }, []);
+
+  async function addTask(title, description) {
+    const res = await fetch(API_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ title, description }),
+    });
+    const newTask = await res.json();
+    setTasks([...tasks, { ...newTask, completed: Boolean(newTask.completed) }]);
+  }
+
+  async function check(id) {
+    await fetch(`${API_URL}/${id}`, { method: "PATCH" });
     setTasks(
       tasks.map((task) =>
         task.id === id ? { ...task, completed: true } : task,
@@ -40,7 +41,8 @@ function App() {
     return tasks.filter((task) => task.completed).length;
   }
 
-  function deleteTask(id) {
+  async function deleteTask(id) {
+    await fetch(`${API_URL}/${id}`, { method: "DELETE" });
     setTasks(tasks.filter((task) => task.id !== id));
   }
 
@@ -61,7 +63,7 @@ function App() {
                 tasks={tasks}
                 check={check}
                 deleteTask={deleteTask}
-                setTasks={setTasks}
+                addTask={addTask}
               />
             }
           />
