@@ -6,8 +6,11 @@ import MyTasks from "./pages/MyTasks";
 import TimerPage from "./pages/Timerpage";
 import Settings from "./pages/Settings";
 
+const BASE_URL = import.meta.env.VITE_API_URL || "http://localhost:5000";
+const API_URL = `${BASE_URL}/api/tasks`;
+
 function App() {
-  const API_URL = "http://localhost:5000/api/tasks";
+  
   const [tasks, setTasks] = useState([]);
 
   useEffect(() => {
